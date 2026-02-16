@@ -48,10 +48,22 @@ uv run pytest tests/test_cache.py::test_product_cache_hit -v
 # Start infrastructure (PostgreSQL)
 docker compose up -d
 
+# Lint and format (runs all pre-commit hooks)
+uv run pre-commit run --all-files
+
 # Add a dependency
 uv add <package>
 uv add --dev <package>
 ```
+
+## Linting and Formatting
+
+All code quality checks run through **pre-commit hooks** — do not run ruff or mypy directly.
+
+- **ruff**: linting (E, F, I, UP, B, SIM, N rules) + formatting (replaces black/isort)
+- **mypy**: static type checking, runs as a **local hook** (`uv run mypy`) to access project dependencies — do not switch to `mirrors-mypy`
+- **General hooks**: trailing-whitespace, end-of-file-fixer, check-yaml, check-toml, check-merge-conflict, detect-private-key, check-added-large-files
+- **CI**: GitHub Actions runs `pre-commit run --all-files` on every PR and push to main
 
 ## Architecture
 
