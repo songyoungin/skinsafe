@@ -93,6 +93,10 @@ Streamlit UI → FastAPI → Agent Orchestrator (Claude tool-use)
 - `src/api/` — FastAPI route handlers
 - `frontend/` — Streamlit chat UI
 
+## Pull Request Policy
+
+- **Every PR must have at least one label** (e.g., `documentation`, `feature`, `bugfix`, `chore`, `refactor`). Use `gh pr edit --add-label` when creating or updating PRs.
+
 ## Key Design Decisions
 
 - **No pre-built ingredient database.** The agent discovers and caches everything via web search at query time.
